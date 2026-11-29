@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="550.0" prefWidth="750.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.cse213project.bookfair.Erin.controller.EventCoordinatorDashboardController">
+    <children>
+        <Label layoutX="30.0" layoutY="25.0" text="Event Coordinator Dashboard">
+            <font>
+                <Font name="System Bold" size="24.0" />
+            </font>
+        </Label>
+        <Button layoutX="630.0" layoutY="27.0" mnemonicParsing="false" onAction="#handleSignOut" prefHeight="30.0" prefWidth="90.0" style="-fx-background-color: #d9534f; -fx-text-fill: white;" text="Sign Out" />
+
+        <VBox layoutX="60.0" layoutY="100.0" prefHeight="380.0" prefWidth="290.0" spacing="15.0">
+            <children>
+                <Label text="Core Operations (Working)">
+                    <font><Font name="System Bold" size="15.0" /></font>
+                </Label>
+                <Button mnemonicParsing="false" onAction="#openOrganizeLaunch" prefHeight="40.0" prefWidth="280.0" text="1. Organize Book Launch Event" />
+                <Button mnemonicParsing="false" onAction="#openApproveRequests" prefHeight="40.0" prefWidth="280.0" text="2. Approve Publisher Launch Requests" />
+                <Button mnemonicParsing="false" onAction="#openAssignGuests" prefHeight="40.0" prefWidth="280.0" text="3. Assign Guests &amp; Speakers" />
+            </children>
+        </VBox>
+
+        <VBox layoutX="400.0" layoutY="100.0" prefHeight="380.0" prefWidth="290.0" spacing="15.0">
+            <children>
+                <Label text="Additional Tools">
+                    <font><Font name="System Bold" size="15.0" /></font>
+                </Label>
+                <Button mnemonicParsing="false" onAction="#openPublishSchedule" prefHeight="40.0" prefWidth="280.0" text="4. Publish Daily Event Schedule" />
+                <Button mnemonicParsing="false" onAction="#openRequestEquipment" prefHeight="40.0" prefWidth="280.0" text="5. Request Stage Equipment &amp; Seating" />
+                <Button mnemonicParsing="false" onAction="#openRescheduleCancel" prefHeight="40.0" prefWidth="280.0" text="6. Reschedule or Cancel Event" />
+                <Button mnemonicParsing="false" onAction="#openMonitorAttendance" prefHeight="40.0" prefWidth="280.0" text="7. Monitor Event Attendance" />
+            </children>
+        </VBox>
+    </children>
+</AnchorPane>

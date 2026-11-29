@@ -9,18 +9,21 @@ import javafx.scene.control.Alert;
 import javafx.stage.Stage;
 
 import java.io.IOException;
+import java.net.URI;
 
 public class SceneSwitcher {
 
     public static void switchScene(ActionEvent event, String fxmlFile, String title) {
         try {
-            FXMLLoader loader = new FXMLLoader(EkusheyBoimelaApplication.class.getResource("Raquibul/" + fxmlFile));
+            String normalizedPath = URI.create("/com/cse213project/bookfair/Raquibul/" + fxmlFile).normalize().toString();
+            FXMLLoader loader = new FXMLLoader(EkusheyBoimelaApplication.class.getResource(normalizedPath));
             Scene nextScene = new Scene(loader.load());
             Stage currentStage = (Stage) ((Node) event.getSource()).getScene().getWindow();
             currentStage.setTitle(title);
             currentStage.setScene(nextScene);
             currentStage.show();
         } catch (IOException e) {
+            e.printStackTrace();
             showAlert(Alert.AlertType.ERROR, "Navigation Error", "Could not load view: " + fxmlFile);
         }
     }

@@ -1,5 +1,7 @@
 package com.cse213project.bookfair.Raquibul.controller;
 
+import com.cse213project.bookfair.Erin.model.EventCoordinator;
+import com.cse213project.bookfair.Erin.model.MaintenanceOfficer;
 import com.cse213project.bookfair.Raquibul.model.User;
 import com.cse213project.bookfair.Raquibul.util.BinaryFileHelper;
 import com.cse213project.bookfair.Raquibul.util.SceneSwitcher;
@@ -18,7 +20,23 @@ public class LoginViewController {
     @FXML private Label statusLabel;
 
     public void initialize() {
-        statusLabel.setText("Demo IDs: V101 (Visitor), M201 (Stall Manager) | PW: 1234");
+        BinaryFileHelper<User> userFile = new BinaryFileHelper<User>("Users.bin");
+        ArrayList<User> users = userFile.readAll();
+
+        boolean hasErinUsers = false;
+        for (User u : users) {
+            if (u.login("E301", "1234")) {
+                hasErinUsers = true;
+            }
+        }
+
+        if (!hasErinUsers) {
+            users.add(new EventCoordinator("E301", "Erin Coordinator", "01700000003", "1234"));
+            users.add(new MaintenanceOfficer("M401", "Maintenance Officer", "01700000004", "1234"));
+            userFile.overwriteAll(users);
+        }
+
+        statusLabel.setText("Demo IDs: V101, M201, E301 (Event), M401 (Maint.) | PW: 1234");
     }
 
     private boolean isValidInput() {

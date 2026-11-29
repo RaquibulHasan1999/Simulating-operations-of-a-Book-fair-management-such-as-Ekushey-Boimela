@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="550.0" prefWidth="750.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.cse213project.bookfair.Erin.controller.OrganizeBookLaunchController">
+    <children>
+        <Button layoutX="25.0" layoutY="20.0" mnemonicParsing="false" onAction="#handleBack" text="&lt; Back" />
+        <Button layoutX="645.0" layoutY="20.0" mnemonicParsing="false" onAction="#handleSignOut" style="-fx-background-color: #d9534f; -fx-text-fill: white;" text="Sign Out" />
+        <Label layoutX="100.0" layoutY="18.0" text="Organize Book Launch &amp; Meet-and-Greet">
+            <font><Font name="System Bold" size="20.0" /></font>
+        </Label>
+
+        <Label layoutX="30.0" layoutY="75.0" text="Event ID:" />
+        <TextField fx:id="eventIdField" layoutX="130.0" layoutY="71.0" prefWidth="200.0" promptText="e.g., EVT-101" />
+
+        <Label layoutX="30.0" layoutY="115.0" text="Book / Event Title:" />
+        <TextField fx:id="titleField" layoutX="130.0" layoutY="111.0" prefWidth="200.0" promptText="Enter title" />
+
+        <Label layoutX="30.0" layoutY="155.0" text="Venue / Stage:" />
+        <ComboBox fx:id="venueComboBox" layoutX="130.0" layoutY="151.0" prefWidth="200.0" promptText="Select Stage" />
+
+        <Label layoutX="380.0" layoutY="75.0" text="Event Date:" />
+        <DatePicker fx:id="datePicker" layoutX="470.0" layoutY="71.0" prefWidth="200.0" />
+
+        <Label layoutX="380.0" layoutY="115.0" text="Time Slot:" />
+        <TextField fx:id="timeSlotField" layoutX="470.0" layoutY="111.0" prefWidth="200.0" promptText="e.g., 4:00 PM - 5:30 PM" />
+
+        <Button layoutX="470.0" layoutY="151.0" mnemonicParsing="false" onAction="#handleSaveEvent" prefWidth="200.0" style="-fx-background-color: #5cb85c; -fx-text-fill: white;" text="Create &amp; Save Event" />
+        <Label fx:id="statusLabel" layoutX="30.0" layoutY="195.0" textFill="#2b7a0b" />
+
+        <TableView fx:id="eventsTableView" layoutX="30.0" layoutY="225.0" prefHeight="290.0" prefWidth="690.0">
+            <columns>
+                <TableColumn fx:id="colId" prefWidth="90.0" text="Event ID" />
+                <TableColumn fx:id="colTitle" prefWidth="220.0" text="Event Title" />
+                <TableColumn fx:id="colVenue" prefWidth="140.0" text="Venue" />
+                <TableColumn fx:id="colDate" prefWidth="110.0" text="Date" />
+                <TableColumn fx:id="colTime" prefWidth="130.0" text="Time Slot" />
+            </columns>
+        </TableView>
+    </children>
+</AnchorPane>

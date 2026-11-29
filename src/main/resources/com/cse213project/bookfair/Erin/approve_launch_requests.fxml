@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="550.0" prefWidth="750.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.cse213project.bookfair.Erin.controller.ApproveLaunchRequestsController">
+    <children>
+        <Button layoutX="25.0" layoutY="20.0" mnemonicParsing="false" onAction="#handleBack" text="&lt; Back" />
+        <Button layoutX="645.0" layoutY="20.0" mnemonicParsing="false" onAction="#handleSignOut" style="-fx-background-color: #d9534f; -fx-text-fill: white;" text="Sign Out" />
+        <Label layoutX="100.0" layoutY="18.0" text="Approve Book Launch Requests from Publishers">
+            <font><Font name="System Bold" size="20.0" /></font>
+        </Label>
+
+        <TableView fx:id="requestsTableView" layoutX="30.0" layoutY="80.0" prefHeight="360.0" prefWidth="690.0">
+            <columns>
+                <TableColumn fx:id="colReqId" prefWidth="90.0" text="Req ID" />
+                <TableColumn fx:id="colPublisher" prefWidth="180.0" text="Publisher Name" />
+                <TableColumn fx:id="colBookName" prefWidth="200.0" text="Book Name" />
+                <TableColumn fx:id="colPreferredDate" prefWidth="110.0" text="Date" />
+                <TableColumn fx:id="colStatus" prefWidth="110.0" text="Status" />
+            </columns>
+        </TableView>
+
+        <Button layoutX="30.0" layoutY="465.0" mnemonicParsing="false" onAction="#handleApprove" prefHeight="35.0" prefWidth="160.0" style="-fx-background-color: #5cb85c; -fx-text-fill: white;" text="Approve Selected" />
+        <Button layoutX="210.0" layoutY="465.0" mnemonicParsing="false" onAction="#handleReject" prefHeight="35.0" prefWidth="160.0" style="-fx-background-color: #f0ad4e; -fx-text-fill: white;" text="Reject Selected" />
+        <Label fx:id="statusLabel" layoutX="400.0" layoutY="474.0" textFill="#1f618d" />
+    </children>
+</AnchorPane>
