@@ -1,6 +1,5 @@
 package com.cse213project.bookfair;
 
-import com.cse213project.bookfair.Raquibul.util.DummyDataInitializer;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
@@ -11,7 +10,6 @@ import java.io.IOException;
 public class EkusheyBoimelaApplication extends Application {
     @Override
     public void start(Stage stage) throws IOException {
-        DummyDataInitializer.initializeIfMissing();
         FXMLLoader fxmlLoader = new FXMLLoader(
                 EkusheyBoimelaApplication.class.getResource("Raquibul/LoginView.fxml")
         );
