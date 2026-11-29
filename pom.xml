@@ -4,10 +4,10 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
-    <groupId>com.cse213project</groupId>
-    <artifactId>Bookfair</artifactId>
+    <groupId>com.example</groupId>
+    <artifactId>Bookfairmanagement</artifactId>
     <version>1.0-SNAPSHOT</version>
-    <name>Simulating operations of a Book fair management such as Ekushey Boimela</name>
+    <name>Book fair management</name>
 
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
@@ -47,8 +47,8 @@
                 <artifactId>maven-compiler-plugin</artifactId>
                 <version>3.13.0</version>
                 <configuration>
-                    <source>9</source>
-                    <target>9</target>
+                    <source>21</source>
+                    <target>21</target>
                 </configuration>
             </plugin>
             <plugin>
@@ -60,7 +60,7 @@
                         <!-- Default configuration for running with: mvn clean javafx:run -->
                         <id>default-cli</id>
                         <configuration>
-                            <mainClass>com.cse213project.bookfair/com.cse213project.bookfair.HelloApplication
+                            <mainClass>com.example.bookfairmanagement/com.example.bookfairmanagement.HelloApplication
                             </mainClass>
                             <launcher>app</launcher>
                             <jlinkZipName>app</jlinkZipName>
